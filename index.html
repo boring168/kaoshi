@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>自考速通 3科60分</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',sans-serif;background:#0a0a0a;color:#e0e0e0;line-height:1.7;padding-bottom:60px;font-size:14px}
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:20px 16px 12px;text-align:center;position:sticky;top:0;z-index:100;border-bottom:2px solid #e94560}
+.header h1{font-size:18px;font-weight:900;color:#e94560;letter-spacing:2px}
+.header p{font-size:11px;color:#888;margin-top:2px}
+.tabs{display:flex;position:sticky;top:62px;z-index:99;background:#111;border-bottom:1px solid #333}
+.tab{flex:1;padding:10px 2px;text-align:center;font-size:12px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
+.tab.active{color:#e94560;border-bottom-color:#e94560;background:#1a1a2e}
+.tab:not(.active){color:#666}
+.panel{display:none;padding:12px}
+.panel.active{display:block}
+
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.toolbar button{padding:6px 12px;border:1px solid #333;background:#1a1a1a;color:#aaa;border-radius:6px;font-size:11px;cursor:pointer;font-family:inherit}
+.toolbar button.active{border-color:#e94560;color:#e94560;background:#1a0a0a}
+.progress-box{background:#1a1a1a;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#888}
+.progress-box .bar{height:6px;background:#222;border-radius:3px;margin-top:6px;overflow:hidden}
+.progress-box .bar-fill{height:100%;border-radius:3px;transition:width .3s}
+.bar-fill-green{background:#4caf50}
+
+.exam-info{background:#1a1a2e;border-left:4px solid #e94560;padding:10px 14px;margin-bottom:16px;border-radius:0 6px 6px 0;font-size:13px}
+.exam-info strong{color:#e94560}
+.section{margin-bottom:20px}
+.section-title{font-size:14px;font-weight:900;color:#f5c518;margin-bottom:10px;padding:6px 10px;background:#1a1a0a;border-radius:6px;border-left:4px solid #f5c518}
+
+.card{background:#161616;border:1px solid #2a2a2a;border-radius:8px;margin-bottom:8px;overflow:hidden;transition:all .2s}
+.card.status-yes{border-color:#2d5a27;opacity:.6}
+.card.status-no{border-color:#e94560;background:#1a0a0a}
+.card.hidden{display:none}
+.card-top{display:flex;align-items:stretch}
+.card-header{flex:1;padding:10px 12px;cursor:pointer;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.card-header .tag{font-size:9px;padding:2px 6px;border-radius:8px;font-weight:400;white-space:nowrap}
+.tag-dx{background:#2d5a27;color:#7ec876}
+.tag-jd{background:#5a4427;color:#c8a876}
+.tag-ls{background:#5a2727;color:#c87676}
+.tag-mc{background:#27435a;color:#76a8c8}
+.status-btns{display:flex;flex-direction:column;border-left:1px solid #2a2a2a}
+.status-btn{width:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all .15s}
+.status-btn:first-child{border-bottom:1px solid #2a2a2a}
+.btn-yes{color:#333}.btn-yes:hover,.btn-yes.on{color:#4caf50;background:#0a1a0a}
+.btn-no{color:#333}.btn-no:hover,.btn-no.on{color:#e94560;background:#1a0a0a}
+.card-body{padding:0 12px 12px;font-size:13px;color:#bbb;display:none}
+.card.open .card-body{display:block}
+.key{color:#e94560;font-weight:700}
+.ans{margin-top:6px;padding:8px 10px;background:#0d0d0d;border-radius:6px;border-left:3px solid #e94560}
+.ans p{margin-bottom:4px}
+.tip{background:#1a2a1a;border:1px solid #2d5a27;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px}
+.tip strong{color:#7ec876}
+.method{background:#2a1a2a;border:1px solid #5a2750;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:12px}
+.method strong{color:#c876c8}
+.schedule{background:#1a1a2e;border-radius:8px;padding:14px;margin-bottom:12px}
+.schedule h3{color:#e94560;margin-bottom:6px;font-size:14px}
+.schedule .tb{display:flex;margin-bottom:6px;font-size:12px}
+.schedule .tl{min-width:50px;color:#f5c518;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>⚡ 自考速通 3科60分</h1>
+<p>4/11 思修+公文 | 4/12 政治学 | 双流·川大江安</p>
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="showP(0)">📋计划</div>
+<div class="tab" onclick="showP(1)">①思修</div>
+<div class="tab" onclick="showP(2)">②公文</div>
+<div class="tab" onclick="showP(3)">③政治学</div>
+</div>
+
+<!-- P0 计划 -->
+<div class="panel active" id="p0">
+<div class="exam-info"><strong>目标：3科全部≥60分</strong><br>满分100，及格60。选择题不留空，简答论述写满、分点。</div>
+
+<div class="method">
+<strong>🧠 背诵方法：遮盖测试法</strong><br><br>
+点开卡片看红色关键词 → 合上 → 嘴里说 → <br>
+会了点 <span style="color:#4caf50">✓</span> → 不会点 <span style="color:#e94560">✗</span> → 用筛选按钮只看 ✗ 的<br><br>
+<strong>每个卡片停留不超过30秒！不要纠结！</strong>
+</div>
+
+<div class="schedule">
+<h3>4/7 今天 — 思修</h3>
+<div class="tb"><span class="tl">上午</span>「①思修」Part1-3 全部卡片过一遍</div>
+<div class="tb"><span class="tl">下午</span>Part4-6 + 所有标"简答""论述"的卡片</div>
+<div class="tb"><span class="tl">晚上</span>筛选只看✗的，再过一遍</div>
+</div>
+<div class="schedule">
+<h3>4/8 周二 — 公文</h3>
+<div class="tb"><span class="tl">上午</span>「②公文」全部卡片过一遍</div>
+<div class="tb"><span class="tl">下午</span>重点：文种表+格式要素+收发文程序</div>
+<div class="tb"><span class="tl">晚上</span>筛选只看✗的，再过一遍</div>
+</div>
+<div class="schedule">
+<h3>4/9 周三 — 政治学</h3>
+<div class="tb"><span class="tl">上午</span>「③政治学」速记简答全过一遍</div>
+<div class="tb"><span class="tl">下午</span>名词解释+选择题易错点</div>
+<div class="tb"><span class="tl">晚上</span>筛选只看✗的，再过一遍</div>
+</div>
+<div class="schedule">
+<h3>4/10 周四 — 冲刺</h3>
+<div class="tb"><span class="tl">上午</span>三科各1小时，只看✗标记的</div>
+<div class="tb"><span class="tl">下午</span>闭卷默写5道论述题骨架</div>
+<div class="tb"><span class="tl">晚上</span>早睡！</div>
+</div>
+
+<div class="tip">
+<strong>考场救命技巧：</strong><br>
+① 选择题不确定→选B或C，绝不留空<br>
+② 简答不会→把题目关键词展开成3-4点<br>
+③ 论述→简答+每点多写1-2句，写满一页<br>
+④ 分点用①②③，字写清楚
+</div>
+</div>
+
+<!-- P1 思修 -->
+<div class="panel" id="p1">
+<div class="exam-info"><strong>15042 思想道德与法治</strong><br>4/11 周六 上午 9:00-11:30</div>
+<div class="toolbar">
+<button class="active" onclick="filter(1,'all',this)">全部</button>
+<button onclick="filter(1,'no',this)">只看 ✗ 不会</button>
+<button onclick="filter(1,'yes',this)">只看 ✓ 已会</button>
+<button onclick="resetAll(1)">清除全部标记</button>
+</div>
+<div class="progress-box" id="prog1">加载中...</div>
+
+<div class="section" data-panel="1">
+<div class="section-title">Part1 人生观（必考重点）</div>
+<div class="card" data-id="s1"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>人的本质</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">人的本质是<span class="key">一切社会关系的总和</span>。<span class="key">社会属性</span>是人的本质属性。</div></div></div>
+
+<div class="card" data-id="s2"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>人生观的核心</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">人生目的</span>=为什么活（核心）<br><span class="key">人生态度</span>=怎么活<br><span class="key">人生价值</span>=什么样的人生有价值<br><span class="key">人生目的是核心</span>，决定道路、态度、价值选择</div></div></div>
+
+<div class="card" data-id="s3"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>世界观决定人生观</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">世界观</span>决定人生观。<span class="key">价值观</span>对人生观有重要引导作用。</div></div></div>
+
+<div class="card" data-id="s4"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>积极人生态度</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">人生须<span class="key">认真</span>；人生当<span class="key">务实</span>；人生应<span class="key">乐观</span>；人生要<span class="key">进取</span></div></div></div>
+
+<div class="card" data-id="s5"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-ls">论述</span>个人与社会的关系</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><p>①<span class="key">对立统一</span>关系，最根本是<span class="key">个人利益与社会利益</span>的关系</p><p>②社会需要=<span class="key">根本性、全局性、长远性</span></p><p>③社会利益是个人利益的<span class="key">前提和基础</span></p><p>④<span class="key">推动和实现人的全面发展</span>是社会发展的根本目标</p></div></div></div>
+
+<div class="card" data-id="s6"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-ls">论述</span>正确评价人生价值</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><p>根本尺度=是否<span class="key">符合社会发展客观规律</span></p><p>①既看<span class="key">贡献大小</span>，也看<span class="key">尽力程度</span></p><p>②既尊重<span class="key">物质贡献</span>，也尊重<span class="key">精神贡献</span></p><p>③既注重<span class="key">社会贡献</span>，也注重<span class="key">自身完善</span></p></div></div></div>
+
+<div class="card" data-id="s7"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>人生价值实现条件</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①从<span class="key">社会客观条件</span>出发 ②从<span class="key">个体自身条件</span>出发 ③不断增强<span class="key">能力和本领</span></div></div></div>
+
+<div class="card" data-id="s8"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>反对错误人生观</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">拜金主义</span> ②<span class="key">享乐主义</span>（感官快乐为目的）③<span class="key">极端个人主义</span>（个人主义=<span class="key">资产阶级人生观核心</span>）</div></div></div>
+
+<div class="card" data-id="s9"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-ls">论述</span>辩证对待人生矛盾</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">五对：<span class="key">得与失</span>（不过于看重）、<span class="key">苦与乐</span>（可转化）、<span class="key">顺与逆</span>（逆境更大获得感）、<span class="key">生与死</span>（生命珍贵）、<span class="key">荣与辱</span>（八荣八耻）</div></div></div>
+
+<div class="card" data-id="s10"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>青年成就出彩人生</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①与<span class="key">历史</span>同向 ②与<span class="key">祖国</span>同行 ③与<span class="key">人民</span>同在 ④在<span class="key">实践</span>中创造</div></div></div>
+</div>
+
+<div class="section" data-panel="1">
+<div class="section-title">Part2 理想信念</div>
+<div class="card" data-id="s11"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>理想的特征</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">超越性</span> ②<span class="key">实践性</span> ③<span class="key">时代性</span></div></div></div>
+
+<div class="card" data-id="s12"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>信念的特征</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">执着性</span> ②<span class="key">支撑性</span> ③<span class="key">多样性</span>（<span class="key">信仰</span>=最高层次信念）</div></div></div>
+
+<div class="card" data-id="s13"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>理想与现实的误区</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">用理想否定现实</span>（失望）| <span class="key">用现实否定理想</span>（放弃）<br><span class="key">艰苦奋斗</span>=实现理想的重要条件<br><span class="key">实践</span>=联系现实和理想的桥梁</div></div></div>
+
+<div class="card" data-id="s14"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>个人理想与社会理想</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">个人理想<span class="key">以社会理想为指引</span>，从属于社会理想<br>社会理想=个人理想的<span class="key">汇聚和升华</span><br><span class="key">"得其大者可以兼其小"</span></div></div></div>
+
+<div class="card" data-id="s15"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>马克思主义/共产主义</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">马克思主义</span>=立党立国根本指导思想，<span class="key">人民性</span>是本质属性<br><span class="key">共产主义</span>=共产党从成立之日起确立的远大理想<br>共产主义特征=<span class="key">物质极大丰富、按需分配、精神极大提高、自由全面发展</span></div></div></div>
+</div>
+
+<div class="section" data-panel="1">
+<div class="section-title">Part3 中国精神</div>
+<div class="card" data-id="s16"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>中国精神=？</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">以<span class="key">爱国主义</span>为核心的民族精神 + 以<span class="key">改革创新</span>为核心的时代精神</div></div></div>
+
+<div class="card" data-id="s17"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>四个伟大精神</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">伟大<span class="key">创造</span>（都江堰、四大发明）| 伟大<span class="key">奋斗</span> | 伟大<span class="key">团结</span>（56民族）| 伟大<span class="key">梦想</span>（愚公移山）</div></div></div>
+
+<div class="card" data-id="s18"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>伟大建党精神</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">坚持真理、坚守理想</span> ②<span class="key">践行初心、担当使命</span> ③<span class="key">不怕牺牲、英勇斗争</span> ④<span class="key">对党忠诚、不负人民</span></div></div></div>
+
+<div class="card" data-id="s19"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>总体国家安全观</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">以<span class="key">人民安全</span>为宗旨 | <span class="key">政治安全</span>为根本 | <span class="key">经济安全</span>为基础</div></div></div>
+
+<div class="card" data-id="s20"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>台湾/改革创新</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">"和平统一、一国两制"</span>=最佳方式 | <span class="key">"九二共识"</span>=政治基础<br><span class="key">改革创新</span>=当代中国最突出最鲜明的特点</div></div></div>
+</div>
+
+<div class="section" data-panel="1">
+<div class="section-title">Part4 核心价值观+道德</div>
+<div class="card" data-id="s21"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>核心价值观关键词</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">富强</span>=物质基础 | <span class="key">民主</span>=社会主义生命 | <span class="key">和谐</span>=中华文明核心理念<br><span class="key">自由</span>=活力之源 | <span class="key">公正</span>=制度本质要求 | <span class="key">法治</span>=政治文明成果<br><span class="key">爱国</span>=最深沉持久的情感 | <span class="key">诚信</span>=立身处世基本规范</div></div></div>
+
+<div class="card" data-id="s22"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>道德的起源</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">劳动</span>=首要前提 ②<span class="key">社会关系</span>=客观条件 ③<span class="key">人的自我意识</span>=主观条件</div></div></div>
+
+<div class="card" data-id="s23"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>道德的功能+核心原则</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">三大功能=<span class="key">认识、规范、调节</span><br>道德核心=<span class="key">为人民服务</span> | 原则=<span class="key">集体主义</span></div></div></div>
+
+<div class="card" data-id="s24"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>中华传统美德精神</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">整体利益+责任奉献</span> ②<span class="key">仁爱+以和为贵</span> ③<span class="key">精神境界+理想人格</span> ④<span class="key">道德修养+道德践履</span> ⑤<span class="key">人伦关系+道德义务</span></div></div></div>
+</div>
+
+<div class="section" data-panel="1">
+<div class="section-title">Part5 职业+家庭+公共道德</div>
+<div class="card" data-id="s25"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>职业道德内容</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">爱岗敬业、诚实守信、办事公道、热情服务、奉献社会</span>（<span class="key">奉献社会</span>=最高层次）</div></div></div>
+
+<div class="card" data-id="s26"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>家庭美德+恋爱道德</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">家庭美德=<span class="key">尊老爱幼、男女平等、夫妻和睦、勤俭持家、邻里互助</span><br>恋爱道德=<span class="key">尊重人格平等、自觉承担责任、文明相亲相爱</span></div></div></div>
+
+<div class="card" data-id="s27"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>公共生活特征</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">范围<span class="key">广泛性</span> | 内容<span class="key">开放性</span> | 对象<span class="key">复杂性</span> | 方式<span class="key">多样性</span></div></div></div>
+</div>
+
+<div class="section" data-panel="1">
+<div class="section-title">Part6 法治</div>
+<div class="card" data-id="s28"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>法治思维基本内容</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">法律至上、权力制约、公平正义、权利保障、正当程序</span></div></div></div>
+
+<div class="card" data-id="s29"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>宪法+根本制度</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">宪法=<span class="key">根本法</span>，最高法律效力<br>根本制度=<span class="key">社会主义制度</span> | 根本政治制度=<span class="key">人民代表大会制度</span></div></div></div>
+
+<div class="card" data-id="s30"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>全面依法治国</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">总目标=建设<span class="key">中国特色社会主义法治体系+社会主义法治国家</span><br>五大体系=<span class="key">法律规范、法治实施、法治监督、法治保障、党内法规</span></div></div></div>
+</div>
+</div>
+
+<!-- P2 公文 -->
+<div class="panel" id="p2">
+<div class="exam-info"><strong>00341 公文写作与处理</strong><br>4/11 周六 下午 14:30-17:00</div>
+<div class="toolbar">
+<button class="active" onclick="filter(2,'all',this)">全部</button>
+<button onclick="filter(2,'no',this)">只看 ✗</button>
+<button onclick="filter(2,'yes',this)">只看 ✓</button>
+<button onclick="resetAll(2)">清除标记</button>
+</div>
+<div class="progress-box" id="prog2">加载中...</div>
+
+<div class="section" data-panel="2">
+<div class="section-title">⭐ 15种文种（必考）</div>
+<div class="card" data-id="g1"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">必背</span>13种行政文种</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><p><span class="key">命令</span>=强制执行/发布法规/奖惩</p><p><span class="key">决定</span>=重要事项决策安排</p><p><span class="key">公告</span>=向公众宣布（范围广）</p><p><span class="key">通告</span>=一定范围公布（范围小）</p><p><span class="key">通知</span>=使用最广，下行为主也可平行</p><p><span class="key">通报</span>=表彰先进/批评错误/传达事项</p><p><span class="key">议案</span>=提请人大审议</p><p><span class="key">报告</span>=向上级汇报（不需批复）</p><p><span class="key">请示</span>=向上级请求批准（需批复）</p><p><span class="key">批复</span>=答复请示</p><p><span class="key">意见</span>=提出见解和处理办法</p><p><span class="key">函</span>=不相隶属机关之间（唯一平行文）</p><p><span class="key">会议纪要</span>=记载会议精神</p></div></div></div>
+
+<div class="card" data-id="g2"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>行文方向</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">上行文</span>=报告、请示<br><span class="key">下行文</span>=命令、决定、指示、通知、批复<br><span class="key">平行文</span>=函</div></div></div>
+</div>
+
+<div class="section" data-panel="2">
+<div class="section-title">格式要素</div>
+<div class="card" data-id="g3"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">必背</span>眉首/主体/版记</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><p><span class="key">眉首</span>=份号+密级+紧急程度+发文机关标识+发文字号+签发人</p><p><span class="key">主体</span>=标题+主送机关+正文+附件+成文时间+印章+附注</p><p><span class="key">版记</span>=主题词+抄送机关+印发机关和日期</p></div></div></div>
+
+<div class="card" data-id="g4"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>发文字号+签发人+成文时间</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">发文字号=<span class="key">机关代字+〔年份〕+序号</span><br>签发人仅在<span class="key">上报公文</span>中出现，姓名用<span class="key">楷体</span><br>成文时间：一般=<span class="key">签发日期</span> | 会议=<span class="key">通过日期</span> | 法规=<span class="key">批准日期</span> | 联合行文=<span class="key">最后签发日期</span></div></div></div>
+
+<div class="card" data-id="g5"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>主送机关+请示规则</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">主送机关=要求<span class="key">办理或答复</span>的对方<br>上行文一般<span class="key">只写一个</span>主送机关<br>请示必须<span class="key">一文一事</span></div></div></div>
+</div>
+
+<div class="section" data-panel="2">
+<div class="section-title">收发文程序</div>
+<div class="card" data-id="g6"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>收文程序</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">签收→拆封→登记→审核分发→传阅→拟办→批办→承办→催办→注办</span><br>签收=<span class="key">第一环节</span> | 承办=<span class="key">关键环节</span> | 传阅=<span class="key">轮辐式</span>（以文书人员为中心）</div></div></div>
+
+<div class="card" data-id="g7"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>发文程序</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">拟稿→审核→签发→核发→缮印→校对→用印→登记→封发</span><br>拟稿=<span class="key">第一环节</span> | 签发=<span class="key">最后审批</span>（签发即定稿）| 校对=<span class="key">质量最后检查</span></div></div></div>
+</div>
+
+<div class="section" data-panel="2">
+<div class="section-title">核心简答+易错单选</div>
+<div class="card" data-id="g8"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>公文的特点</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①法定<span class="key">作者</span> ②法定<span class="key">权威</span> ③特定<span class="key">效用</span> ④规范<span class="key">体式</span> ⑤规定<span class="key">处理程序</span></div></div></div>
+
+<div class="card" data-id="g9"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>公文的作用</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">领导指导</span> ②<span class="key">行为规范</span>（强制性）③<span class="key">传递信息</span> ④<span class="key">公务联系</span> ⑤<span class="key">凭证记载</span></div></div></div>
+
+<div class="card" data-id="g10"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>公文语言+写作步骤</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">语言=<span class="key">准确</span>（主要特征）+简明+庄重+得体<br>写作步骤=明确<span class="key">主旨</span>（灵魂）→收集材料→拟提纲→起草正文→检查<span class="key">修改</span>（主题修改首要）</div></div></div>
+
+<div class="card" data-id="g11"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>归档整理步骤</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">装订→分类→排列→编号→编目→装盒</span></div></div></div>
+
+<div class="card" data-id="g12"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>易错知识点集合</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><p>最早文书档案=<span class="key">甲骨文书</span> | 最早政治文件汇编=<span class="key">《尚书》</span></p><p>"文书"一词最早=<span class="key">西汉贾谊</span> | 统一用纸=<span class="key">东晋恒玄</span></p><p>公文写作=<span class="key">代机关立言</span> | 正文=公文<span class="key">核心</span></p><p>请示特点=<span class="key">超前性+说明性+单一性</span></p><p>批复特点=<span class="key">针对性+指导性</span></p><p>函特点=<span class="key">灵活+务实</span></p><p>毛泽东"准确鲜明生动"=<span class="key">《工作方法六十条》</span></p></div></div></div>
+</div>
+</div>
+
+<!-- P3 政治学 -->
+<div class="panel" id="p3">
+<div class="exam-info"><strong>00312 政治学概论</strong><br>4/12 周日 下午 14:30-17:00</div>
+<div class="toolbar">
+<button class="active" onclick="filter(3,'all',this)">全部</button>
+<button onclick="filter(3,'no',this)">只看 ✗</button>
+<button onclick="filter(3,'yes',this)">只看 ✓</button>
+<button onclick="resetAll(3)">清除标记</button>
+</div>
+<div class="progress-box" id="prog3">加载中...</div>
+
+<div class="section" data-panel="3">
+<div class="section-title">速记宝典（6页=40分）</div>
+
+<div class="card" data-id="z1"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>1.政治的定义</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①根源=<span class="key">经济</span> ②实质=<span class="key">阶级关系</span> ③核心=<span class="key">政治权力</span>（国家政权=根本问题）④是<span class="key">科学、艺术</span></div></div></div>
+
+<div class="card" data-id="z2"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>2.国家与氏族区别</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①国家按<span class="key">地域</span>划分，氏族按<span class="key">血缘</span> ②国家有<span class="key">公共权力</span>（军队警察监狱），氏族只有道德</div></div></div>
+
+<div class="card" data-id="z3"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>3.国体与政体</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">国体</span>=谁掌权（内容）| <span class="key">政体</span>=怎么组织政权（形式）<br>关系=<span class="key">内容与形式</span>，国体决定政体，政体反映国体</div></div></div>
+
+<div class="card" data-id="z4"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>4.多党合作制特点</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">共产党领导</span>=基本前提 ②<span class="key">协商和监督</span>=主要内容 ③<span class="key">宪法法律</span>=基本准则</div></div></div>
+
+<div class="card" data-id="z5"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>5.民族区域自治特点</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">国家统一领导</span>下 ②在<span class="key">少数民族聚居区</span> ③通过<span class="key">自治机关行使自治权</span></div></div></div>
+
+<div class="card" data-id="z6"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>6.政党特征</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">政治历史现象</span> ②阶级中<span class="key">一部分人</span> ③有<span class="key">组织纪律</span> ④有<span class="key">政治纲领</span> ⑤与<span class="key">政权</span>密不可分</div></div></div>
+
+<div class="card" data-id="z7"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>7.国家机构特点</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">阶级性、社会性、整体性（系统性）、强制性</span></div></div></div>
+
+<div class="card" data-id="z8"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>8.《共产党宣言》</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①国家=<span class="key">阶级组织</span> ②历史=<span class="key">阶级斗争</span>，核心=<span class="key">政权</span> ③<span class="key">无产阶级专政</span> ④同<span class="key">所有制</span>决裂 ⑤<span class="key">政党学说</span></div></div></div>
+
+<div class="card" data-id="z9"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>9.国际政治基本准则</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">主权平等</span> ②<span class="key">和平解决争端</span> ③<span class="key">互不干涉内政</span> ④<span class="key">互不侵犯</span> ⑤<span class="key">和平共处</span></div></div></div>
+
+<div class="card" data-id="z10"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-ls">论述</span>10.人大制度必然性</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①人民<span class="key">历史选择</span> ②体现<span class="key">政权性质</span>，最适合当家作主 ③<span class="key">合理分工</span>，协调高效 ④维护<span class="key">统一和民族团结</span></div></div></div>
+
+<div class="card" data-id="z11"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-jd">简答</span>11.社会主义国家特征</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">公有制</span>经济基础 ②<span class="key">工人阶级</span>领导+<span class="key">工农联盟</span> ③<span class="key">发展生产力</span> ④<span class="key">共产党领导</span> ⑤<span class="key">马克思主义</span>指导</div></div></div>
+
+<div class="card" data-id="z12"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-ls">论述</span>12.民主集中制体现</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans">①<span class="key">一切权力属于人民</span> ②机关<span class="key">合理分工</span>协调 ③决策<span class="key">民主化</span>+执行<span class="key">集中化</span> ④中央<span class="key">统一领导</span>+地方合理配置</div></div></div>
+</div>
+
+<div class="section" data-panel="3">
+<div class="section-title">10个必背名词解释</div>
+<div class="card" data-id="z13"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-mc">名词</span>政治</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">阶级社会中以经济为基础的上层建筑</span>，是经济的集中表现，以<span class="key">政治权力为核心</span>展开的社会活动和关系总和</div></div></div>
+
+<div class="card" data-id="z14"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-mc">名词</span>国家</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">维护一个阶级对另一个阶级统治的机器</span></div></div></div>
+
+<div class="card" data-id="z15"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-mc">名词</span>政体/单一制/联邦制</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">政体</span>=统治阶级采用的<span class="key">政权组织形式</span><br><span class="key">单一制</span>=按地域划分+<span class="key">统一主权</span><br><span class="key">联邦制</span>=若干政治实体+统一<span class="key">联邦宪法</span>+单一主权</div></div></div>
+
+<div class="card" data-id="z16"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-mc">名词</span>三权分立/公共权力/主权</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">三权分立</span>=立法+行政+司法分掌+互相制约平衡<br><span class="key">公共权力</span>=武装的人（军队警察）+监狱强制机关<br><span class="key">主权</span>=对内最高权力+对外独立权力</div></div></div>
+
+<div class="card" data-id="z17"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-mc">名词</span>两党制/多党制/民族区域自治</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><span class="key">两党制</span>=两个势均力敌政党竞选轮流执政<br><span class="key">多党制</span>=多党并立各党单独或联合竞选执政<br><span class="key">民族区域自治</span>=国家统一领导+少数民族聚居区+自治权</div></div></div>
+</div>
+
+<div class="section" data-panel="3">
+<div class="section-title">选择题易错点</div>
+<div class="card" data-id="z18"><div class="card-top"><div class="card-header" onclick="toggle(this)"><span class="tag tag-dx">单选</span>高频对应关系</div><div class="status-btns"><div class="status-btn btn-yes" onclick="mark(this,'yes')">✓</div><div class="status-btn btn-no" onclick="mark(this,'no')">✗</div></div></div><div class="card-body"><div class="ans"><p>无为而治=<span class="key">道家</span> | 法术势=<span class="key">韩非</span> | 《君主论》=<span class="key">马基雅维里</span></p><p>政治核心=<span class="key">政权</span> | 行为主义=20世纪西方<span class="key">主要研究方法</span></p><p>中国封建=<span class="key">中央集权</span> | 西方封建=<span class="key">分封割据</span></p><p>中国国家结构=<span class="key">单一制</span> | 国家安全根本=<span class="key">政治安全</span></p><p>划分国家历史类型标准=<span class="key">经济基础和阶级本质</span></p></div></div></div>
+</div>
+</div>
+
+<script>
+function toggle(el){el.closest('.card').classList.toggle('open')}
+function mark(el,type){
+const card=el.closest('.card');
+const yb=card.querySelector('.btn-yes');
+const nb=card.querySelector('.btn-no');
+if(type==='yes'){
+if(yb.classList.contains('on')){yb.classList.remove('on');card.classList.remove('status-yes')}
+else{yb.classList.add('on');nb.classList.remove('on');card.classList.add('status-yes');card.classList.remove('status-no');card.classList.remove('open')}
+}else{
+if(nb.classList.contains('on')){nb.classList.remove('on');card.classList.remove('status-no')}
+else{nb.classList.add('on');yb.classList.remove('on');card.classList.add('status-no');card.classList.remove('status-yes')}
+}
+saveState();updateProg();
+}
+function filter(panel,type,btn){
+btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll(`[data-panel="${panel}"] .card`).forEach(c=>{
+if(type==='all')c.classList.remove('hidden');
+else if(type==='no')c.classList.toggle('hidden',!c.classList.contains('status-no'));
+else if(type==='yes')c.classList.toggle('hidden',!c.classList.contains('status-yes'));
+});
+}
+function resetAll(panel){
+document.querySelectorAll(`[data-panel="${panel}"] .card`).forEach(c=>{
+c.classList.remove('status-yes','status-no','hidden','open');
+c.querySelectorAll('.status-btn').forEach(b=>b.classList.remove('on'));
+});
+saveState();updateProg();
+}
+function showP(n){
+document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+window.scrollTo(0,0);
+}
+function saveState(){
+const state={};
+document.querySelectorAll('.card[data-id]').forEach(c=>{
+const id=c.dataset.id;
+if(c.classList.contains('status-yes'))state[id]='y';
+else if(c.classList.contains('status-no'))state[id]='n';
+});
+try{window.localStorage&&localStorage.setItem('zk_state',JSON.stringify(state))}catch(e){}
+}
+function loadState(){
+try{
+const s=JSON.parse(localStorage.getItem('zk_state')||'{}');
+Object.entries(s).forEach(([id,v])=>{
+const c=document.querySelector(`[data-id="${id}"]`);
+if(!c)return;
+if(v==='y'){c.classList.add('status-yes');c.querySelector('.btn-yes').classList.add('on')}
+if(v==='n'){c.classList.add('status-no');c.querySelector('.btn-no').classList.add('on')}
+});
+}catch(e){}
+}
+function updateProg(){
+[1,2,3].forEach(p=>{
+const cards=document.querySelectorAll(`[data-panel="${p}"] .card`);
+const total=cards.length;
+let yes=0,no=0;
+cards.forEach(c=>{if(c.classList.contains('status-yes'))yes++;if(c.classList.contains('status-no'))no++});
+const pct=total?Math.round(yes/total*100):0;
+const el=document.getElementById('prog'+p);
+if(el)el.innerHTML=`✓已会 ${yes}/${total} | ✗不会 ${no} | 未标记 ${total-yes-no}<div class="bar"><div class="bar-fill bar-fill-green" style="width:${pct}%"></div></div>`;
+});
+}
+loadState();updateProg();
+</script>
+</body>
+</html>
